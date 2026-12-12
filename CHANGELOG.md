@@ -9,6 +9,8 @@ Unreleased
   bugs that can lead to remote code execution, request smuggling and a use-after-free in PHP-FPM,
   and a PHAR signature bypass. Boxes that install PHP updates automatically (since v61.8) get it
   from the PHP repository within a day; on older boxes, run the setup.
+* Nextcloud updated to 34.0.7 (bug fixes, among them share permissions applied to chunked uploads
+  to public shares).
 * Nextcloud Calendar updated to 6.6.7 (bug fixes: attachments shared by their real path, Talk
   attendees matched by email, the header menus usable while an event editor is open,
   transparency on subscriptions).
