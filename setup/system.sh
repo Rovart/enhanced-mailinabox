@@ -25,6 +25,21 @@ touch /etc/sysctl.d/90-mailinabox.conf
 management/editconf.py /etc/sysctl.d/90-mailinabox.conf "net.ipv6.conf.lo.disable_ipv6 = 0"
 hide_output sysctl --system
 
+# ### Don't load the kernel's TLS module
+
+# The kernel's TLS module (kTLS) lets any local user become root on kernels without the fix
+# for CVE-2026-145930 ("Dirty Wrap", https://agus.red/DirtyWrap), and an exploit is public.
+# Nothing on the box uses kTLS (nginx, Postfix and Dovecot do TLS in OpenSSL), so keep the
+# module from loading, as the advisory recommends. If another module needs it (network
+# bonding, some Mellanox drivers), leave it alone so that the network keeps working.
+if [ -n "$(ls -A /sys/module/tls/holders 2> /dev/null)" ]; then
+	rm -f /etc/modprobe.d/mailinabox-no-ktls.conf
+else
+	mkdir -p /etc/modprobe.d
+	echo "install tls /bin/false" > /etc/modprobe.d/mailinabox-no-ktls.conf
+	modprobe -r tls &> /dev/null || true
+fi
+
 # ### Fix permissions
 
 # The default Ubuntu Bionic image on Scaleway throws warnings during setup about incorrect
