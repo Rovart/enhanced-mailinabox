@@ -1,14 +1,14 @@
 CHANGELOG
 =========
 
-Unreleased
-----------
+Enhanced Mail-in-a-Box v61.23
+-----------------------------
 
 * Security: the setup keeps the kernel's TLS module (kTLS) from loading. On kernels without the
-  fix for CVE-2026-145930 ("Dirty Wrap"), it lets any local user become root, and an exploit is
-  public. Nothing on the box uses it. It is left alone when another module needs it (network
-  bonding, some Mellanox drivers). Debian has fixed kernels (reboot to use them); Ubuntu doesn't
-  yet.
+  fix for CVE-2026-145930 ("Dirty Wrap"), once the module is loaded any local user can use it to
+  become root, and an exploit is public. Nothing on the box uses it. It is left alone when another
+  module needs it (network bonding, some Mellanox drivers). Debian has fixed kernels (reboot to
+  use them); Ubuntu doesn't yet.
 * Security: the setup requires PHP 8.4.28 or newer (it required 8.4.27). PHP 8.4.28 fixes 14
   vulnerabilities, among them a use-after-free in the timezone cache and two session handling
   bugs that can lead to remote code execution, request smuggling and a use-after-free in PHP-FPM,
