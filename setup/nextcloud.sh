@@ -36,8 +36,8 @@ nextcloud_hash=3d4093e2e4fc15c56f2b98de27b2a4ba512c4ee0
 #   source archive), which you can find by running: curl -sL <url> | sha1sum
 contacts_ver=8.9.5
 contacts_hash=d0fb2f8f275f14be273a84f9b9a512e5e51e043b
-calendar_ver=6.6.7
-calendar_hash=520ff73cefa7e0b87fdef76a5156c1a702663c88
+calendar_ver=6.6.8
+calendar_hash=84cfe1731e04d2ef99cb162de3b57b9992782610
 # user_external is what allows Nextcloud to authenticate users against our IMAP server.
 # It is the one holding us back from newer Nextcloud versions: check that a compatible
 # release exists before bumping Nextcloud to a new major version!

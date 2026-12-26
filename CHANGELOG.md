@@ -1,6 +1,16 @@
 CHANGELOG
 =========
 
+Unreleased
+----------
+
+* TLS certificates: when the box's hostname and the domain that contains it (e.g.
+  box.example.com and example.com) both needed a certificate, the box's hostname and its
+  subdomains were left out of the request. (From upstream Mail-in-a-Box.)
+* Nextcloud Calendar updated to 6.6.8 (bug fixes: the editor recovers from concurrent changes to
+  an event and doesn't treat the organizer as an attendee, imports report unreadable files,
+  booking emails get a reply-friendly footer).
+
 Enhanced Mail-in-a-Box v61.23
 -----------------------------
 
