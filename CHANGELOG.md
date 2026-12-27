@@ -1,8 +1,8 @@
 CHANGELOG
 =========
 
-Unreleased
-----------
+Enhanced Mail-in-a-Box v61.24
+-----------------------------
 
 * TLS certificates: when the box's hostname and the domain that contains it (e.g.
   box.example.com and example.com) both needed a certificate, the box's hostname and its
