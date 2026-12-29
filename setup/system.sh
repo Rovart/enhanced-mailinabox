@@ -123,7 +123,8 @@ fi
 # older PHP versions that are needed to upgrade old Nextcloud installations.
 #
 # * On Debian we use the repository maintained by Ondřej Surý (https://deb.sury.org).
-# * On Ubuntu we use the ppa:ondrej/php PPA, maintained by the same person.
+# * On Ubuntu we use the ppa:ondrej/php PPA, maintained by the same person, unless the box
+#   already has his own repository (packages.sury.org) configured.
 
 echo "Configuring package repositories..."
 if [ "$(lsb_release -is)" == "Ubuntu" ]; then
@@ -135,7 +136,12 @@ if [ "$(lsb_release -is)" == "Ubuntu" ]; then
 	# Ensure the universe repository is enabled since some of our packages
 	# come from there and minimal Ubuntu installs may have it turned off.
 	hide_output add-apt-repository -y universe
-	hide_output add-apt-repository -y ppa:ondrej/php
+
+	# If the admin already installs PHP from Ondřej's own repository, don't add the PPA back:
+	# it has the same packages, but it gets the releases later (or not at all).
+	if ! grep -rqsE '^(deb|URIs:).*packages\.sury\.org/php' /etc/apt/sources.list.d; then
+		hide_output add-apt-repository -y ppa:ondrej/php
+	fi
 else
 	if [ ! -f /usr/share/keyrings/debsuryorg-archive-keyring.gpg ]; then
 		hide_output apt-get update
