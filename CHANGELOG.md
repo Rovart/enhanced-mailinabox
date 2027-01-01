@@ -1,6 +1,14 @@
 CHANGELOG
 =========
 
+Enhanced Mail-in-a-Box v61.25
+-----------------------------
+
+* Z-Push (ActiveSync) updated to 2.7.8. It fixes an argument injection through the From header
+  when mail is sent with PHP's mail() (GHSA-rp38-7qr6-8x6g). The box sends with sendmail instead,
+  so it wasn't affected. It also brings bug fixes for malformed dates and repeated headers.
+* Ubuntu: when PHP comes from packages.sury.org, the setup doesn't add the ondrej/php PPA back.
+
 Enhanced Mail-in-a-Box v61.24
 -----------------------------
 
