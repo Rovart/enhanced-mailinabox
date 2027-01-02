@@ -1,6 +1,16 @@
 CHANGELOG
 =========
 
+Unreleased
+----------
+
+* Security: the firewall drops forged ICMP "destination unreachable" errors that quote a packet
+  from 127.0.0.6. They're what the default-configuration attacks on CVE-2026-157840
+  ("ConfusedTCP") use: a remote attacker can corrupt kernel memory and crash the server (code
+  execution was shown in a lab). No legitimate host sends them. ufw's rule for invalid packets
+  already drops them while ufw is on; this rule doesn't depend on it. Debian has fixed kernels
+  (reboot to use them); Ubuntu doesn't yet.
+
 Enhanced Mail-in-a-Box v61.25
 -----------------------------
 
