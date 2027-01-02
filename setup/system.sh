@@ -387,6 +387,10 @@ if [ -z "${DISABLE_FIREWALL:-}" ]; then
 
 	# Drop incoming TCP packets that carry IPv4 options. Legitimate TCP traffic doesn't use them,
 	# and they're needed to trigger the kernel's use-after-free CVE-2026-98432 in the TCP handshake.
+	# Also drop ICMP "destination unreachable" errors that quote a packet from 127.0.0.6, the
+	# placeholder address of IPv6 connections: no legitimate host sends them, and they're what
+	# the default-configuration attacks on CVE-2026-157840 ("ConfusedTCP", remote kernel memory
+	# corruption) use, see https://agus.red/ConfusedTCP#mitigation.
 	# This is a separate nftables table loaded by its own service, so it leaves ufw's rules alone.
 	# (The table is declared and deleted first so that loading it again doesn't duplicate it.)
 	apt_install nftables
@@ -397,6 +401,7 @@ table inet mailinabox_tcp_ipoptions {
 	chain input {
 		type filter hook input priority filter - 10; policy accept;
 		meta nfproto ipv4 ip hdrlength > 5 meta l4proto tcp drop
+		iifname != "lo" icmp type destination-unreachable @th,160,32 0x7f000006 drop
 	}
 }
 EOF
@@ -404,7 +409,7 @@ EOF
 	# loaded before the network comes up.)
 	cat > /etc/systemd/system/mailinabox-tcp-ipoptions.service <<EOF;
 [Unit]
-Description=Drop incoming TCP packets with IPv4 options
+Description=Drop incoming packets that trigger kernel bugs (TCP with IPv4 options, forged ICMP errors)
 DefaultDependencies=no
 Wants=network-pre.target
 After=local-fs.target
@@ -423,7 +428,7 @@ EOF
 	hide_output systemctl daemon-reload
 	hide_output systemctl enable mailinabox-tcp-ipoptions
 	if ! systemctl restart mailinabox-tcp-ipoptions &> /dev/null; then
-		echo "Could not load the nftables rule that drops TCP packets with IPv4 options (does this kernel support nftables?)."
+		echo "Could not load the nftables rules that drop packets that trigger kernel bugs (does this kernel support nftables?)."
 	fi
 
 	# Public IP blocklists (Mail > Filtering in the control panel, on unless turned off there):

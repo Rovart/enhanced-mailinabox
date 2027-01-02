@@ -31,6 +31,7 @@ done
 if command -v ufw >/dev/null; then
 	check "firewall (ufw) active" 'ufw status | grep -q "^Status: active"'
 	check "TCP packets with IPv4 options dropped (CVE-2026-98432)" 'systemctl is-active --quiet mailinabox-tcp-ipoptions && nft list table inet mailinabox_tcp_ipoptions | grep -q "ip hdrlength > 5"'
+	check "forged ICMP errors quoting 127.0.0.6 dropped (CVE-2026-157840)" 'systemctl is-active --quiet mailinabox-tcp-ipoptions && nft list table inet mailinabox_tcp_ipoptions | grep -q "@th,160,32"'
 fi
 check "php imap extension (CLI and FPM)" 'php$PHP_VER -m | grep -qx imap && php-fpm$PHP_VER -m | grep -qx imap'
 check "php imap_open against Dovecot" '[ "$(php$PHP_VER -r "\$m = imap_open(\"{127.0.0.1:993/imap/ssl/novalidate-cert}INBOX\", \"$U\", \"$P\"); echo \$m ? \"ok\" : imap_last_error();" 2>&1)" == ok ]'
